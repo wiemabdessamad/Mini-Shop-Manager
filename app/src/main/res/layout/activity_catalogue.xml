@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/shop_background"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- En-tête : titre + panier + profil -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Catalogue"
+            android:textColor="@color/shop_primary_dark"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnPanier"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Panier"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingHorizontal="8dp"
+            android:text="🛒"
+            android:textSize="26sp" />
+
+        <ImageButton
+            android:id="@+id/btnProfile"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Profil"
+            android:src="@android:drawable/ic_menu_myplaces"
+            app:tint="@color/shop_primary"/>
+    </LinearLayout>
+
+    <!-- Message de bienvenue -->
+    <TextView
+        android:id="@+id/tvWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Bienvenue 👋"
+        android:textColor="@color/shop_text"
+        android:textSize="18sp" />
+
+    <!-- Bandeau : nombre de produits -->
+    <TextView
+        android:id="@+id/tvCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@color/shop_primary"
+        android:padding="12dp"
+        android:text="📦 0 produit(s)"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!-- Recherche -->
+    <EditText
+        android:id="@+id/etSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@color/shop_surface"
+        android:hint="🔍  Rechercher un produit..."
+        android:inputType="text"
+        android:padding="12dp"
+        android:textColor="@color/shop_text"
+        android:textColorHint="@color/shop_text_secondary" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Touche un produit pour le sélectionner"
+        android:textColor="@color/shop_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- Liste -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:background="@color/shop_surface">
+
+        <ListView
+            android:id="@+id/lvProduits"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@color/shop_divider"
+            android:dividerHeight="1dp"
+            android:paddingHorizontal="12dp" />
+
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Aucun produit trouvé"
+            android:textColor="@color/shop_text_secondary" />
+    </FrameLayout>
+
+    <Button
+        android:id="@+id/btnAdd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/shop_accent"
+        android:text="🛒 Ajouter au panier"
+        android:textColor="@android:color/white" />
+</LinearLayout>

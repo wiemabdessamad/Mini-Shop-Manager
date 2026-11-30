@@ -1,67 +1,63 @@
-
 package com.example.minishopmanager
+
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import android.widget.CheckBox
 import android.widget.EditText
-import android.widget.Toast
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 
-class LoginActivity : ComponentActivity() {
+class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val prefs = getSharedPreferences("session", MODE_PRIVATE)
+
+        // Déjà connecté (avec un vrai nom) ? On saute directement au catalogue
+        val dejaConnecte = prefs.getBoolean("logged", false) &&
+                !prefs.getString("nom", null).isNullOrEmpty()
+        if (dejaConnecte) {
+            allerAuCatalogue()
+            return
+        }
+
         setContentView(R.layout.activity_login)
 
+        // 🎨 Écran plein couleur
+        supportActionBar?.hide()
+        window.statusBarColor = ContextCompat.getColor(this, R.color.shop_primary_dark)
+
         val etUsername = findViewById<EditText>(R.id.etUsername)
-        val cbRemember = findViewById<CheckBox>(R.id.cbRemember)
+        val etPassword = findViewById<EditText>(R.id.etPassword)
         val btnLogin = findViewById<Button>(R.id.btnLogin)
-
-        // Récupérer les informations enregistrées
-        val prefs = getSharedPreferences("UserPrefs", MODE_PRIVATE)
-
-        // Préremplir le nom si l'utilisateur l'avait enregistré
-        val savedUsername = prefs.getString("USERNAME", "")
-        etUsername.setText(savedUsername)
-
-        // Restaurer l'état de la case
-        cbRemember.isChecked = prefs.getBoolean("REMEMBER", false)
+        val btnRegister = findViewById<Button>(R.id.btnRegister)
+        val db = DBHelper(this)
 
         btnLogin.setOnClickListener {
-
             val username = etUsername.text.toString().trim()
+            val password = etPassword.text.toString()
 
-            if (username.isEmpty()) {
-                Toast.makeText(
-                    this,
-                    "Veuillez saisir votre nom",
-                    Toast.LENGTH_SHORT
-                ).show()
+            val nomComplet = db.verifierLogin(username, password)
+            if (nomComplet != null) {
+                prefs.edit()
+                    .putBoolean("logged", true)
+                    .putString("username", username)
+                    .putString("nom", nomComplet)
+                    .apply()
+                allerAuCatalogue()
             } else {
-
-                val editor = prefs.edit()
-
-                if (cbRemember.isChecked) {
-                    editor.putString("USERNAME", username)
-                    editor.putBoolean("REMEMBER", true)
-                } else {
-                    editor.remove("USERNAME")
-                    editor.putBoolean("REMEMBER", false)
-                }
-
-                editor.apply()
-                Toast.makeText(
-                    this,
-                    "Bienvenue $username !",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-                val intent = Intent(this, ProduitsActivity::class.java)
-                startActivity(intent)
-
+                etPassword.error = "Identifiants incorrects"
             }
         }
+
+        btnRegister.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
+    }
+
+    private fun allerAuCatalogue() {
+        startActivity(Intent(this, CatalogueActivity::class.java))
+        finish() // empêche le retour vers Login avec le bouton Back
     }
 }

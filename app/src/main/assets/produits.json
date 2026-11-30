@@ -1,28 +1,20 @@
-
-[
-  {
-    "id": 1,
-    "nom": "Ordinateur portable",
-    "prix": 1800.0
-  },
-  {
-    "id": 2,
-    "nom": "Souris sans fil",
-    "prix": 45.0
-  },
-  {
-    "id": 3,
-    "nom": "Clavier",
-    "prix": 80.0
-  },
-  {
-    "id": 4,
-    "nom": "Casque audio",
-    "prix": 120.0
-  },
-  {
-    "id": 5,
-    "nom": "Écran",
-    "prix": 550.0
-  }
-]
+{
+  "produits": [
+    { "nom": "Smartphone Android 128 Go",       "prix": 749.0 },
+    { "nom": "Ordinateur portable 15,6 pouces", "prix": 1899.0 },
+    { "nom": "Tablette 10 pouces",              "prix": 549.0 },
+    { "nom": "Montre connectée",                "prix": 159.0 },
+    { "nom": "Écouteurs Bluetooth",             "prix": 89.0 },
+    { "nom": "Casque gaming",                   "prix": 139.0 },
+    { "nom": "Enceinte Bluetooth",              "prix": 119.0 },
+    { "nom": "Clavier mécanique",               "prix": 189.0 },
+    { "nom": "Souris sans fil",                 "prix": 35.0 },
+    { "nom": "Webcam Full HD",                  "prix": 79.0 },
+    { "nom": "Disque dur externe 1 To",         "prix": 229.0 },
+    { "nom": "Clé USB 64 Go",                   "prix": 24.9 },
+    { "nom": "Carte mémoire microSD 128 Go",    "prix": 39.0 },
+    { "nom": "Power bank 20000 mAh",            "prix": 99.0 },
+    { "nom": "Chargeur rapide 25W",             "prix": 45.0 },
+    { "nom": "Câble USB-C 1m",                  "prix": 12.5 }
+  ]
+}

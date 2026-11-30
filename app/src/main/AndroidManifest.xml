@@ -1,24 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
-        android:label="MiniShopManager"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Mini Shop Manager"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.MiniShopManager">
-        <activity
-            android:name=".ProfileActivity"
-            android:exported="false" />
+        android:theme="@style/Theme.MaterialComponents.DayNight.DarkActionBar">
 
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ProduitsActivity"
-            android:exported="false" />
-
+        <!-- Login screen: the entry point of the app -->
         <activity
             android:name=".LoginActivity"
             android:exported="true">
@@ -28,6 +19,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Catalogue screen -->
+        <activity
+            android:name=".CatalogueActivity"
+            android:exported="false" />
+
+        <!-- Profile screen -->
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
+        <activity android:name=".RegisterActivity" android:exported="false" />
+        <activity android:name=".PanierActivity" android:exported="false" />
 
     </application>
 
